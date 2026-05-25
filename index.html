@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Undecember Lightning Minion build reference: Lightning Rune Knight, Lightning Arrow Abyssling, Conductor, Shock uptime, Zodiac, gear and leveling path.">
+<meta name="theme-color" content="#09090f">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<meta property="og:title" content="NWR Lightning Minion Build - Undecember">
+<meta property="og:description" content="Veteran-focused Undecember shock-crit minion build reference.">
+<meta property="og:image" content="assets/nwr-og-image.png">
+<title>⚡ Lightning Minion Build - Undecember</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+  :root {
+    --gold:#f0c040;--gold-dim:#a07820;--lightning:#aadfff;--lb:#00cfff;
+    --shock:#c8aaff;--bg:#09090f;--bg2:#0f0f1a;--bg3:#151525;
+    --border:#2a2a45;--text:#ccc8e0;--dim:#7070a0;--red:#ff5555;
+    --green:#55dd88;--orange:#ffaa44;--white:#f0eeff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:15px;line-height:1.6;min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:.3;pointer-events:none;z-index:0;}
+  .wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px;position:relative;z-index:1;}
+  header{text-align:center;padding:40px 0 28px;border-bottom:1px solid var(--border);margin-bottom:28px;}
+  .gtag{font-family:'Share Tech Mono',monospace;color:var(--dim);font-size:11px;letter-spacing:4px;margin-bottom:10px;}
+  header h1{font-family:'Cinzel Decorative',serif;font-size:clamp(18px,4vw,30px);color:var(--gold);text-shadow:0 0 30px rgba(240,192,64,.4);margin-bottom:8px;}
+  header h1 span{color:var(--lb);text-shadow:0 0 20px rgba(0,207,255,.6);}
+  .sub{color:var(--dim);font-size:13px;letter-spacing:2px;}
+  .vbadge{display:inline-block;margin-top:12px;background:rgba(0,207,255,.1);border:1px solid var(--lb);color:var(--lb);font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;padding:3px 12px;border-radius:2px;}
+
+  /* TABS */
+  .tabs{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:24px;}
+  .tb{background:var(--bg2);border:1px solid var(--border);color:var(--dim);font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;padding:7px 13px;cursor:pointer;text-transform:uppercase;transition:all .2s;border-radius:2px;}
+  .tb:hover{border-color:var(--gold-dim);color:var(--gold);}
+  .tb.on{background:rgba(240,192,64,.12);border-color:var(--gold);color:var(--gold);}
+  .tc{display:none;}.tc.on{display:block;}
+
+  /* COMMON */
+  .stitle{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--gold-dim);text-transform:uppercase;border-bottom:1px solid var(--border);padding-bottom:5px;margin-bottom:12px;}
+  .sec{margin-bottom:26px;}
+  .card{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:14px 16px;margin-bottom:10px;}
+  .ctitle{font-size:16px;font-weight:700;color:var(--white);margin-bottom:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .grade{font-size:10px;padding:2px 8px;border-radius:2px;font-family:'Share Tech Mono',monospace;letter-spacing:1px;}
+  .leg{background:rgba(255,170,0,.2);color:#ffaa00;border:1px solid #ffaa00;}
+  .mag{background:rgba(64,128,255,.2);color:#4488ff;border:1px solid #4488ff;}
+  .rar{background:rgba(255,220,50,.2);color:#ffdc32;border:1px solid #ffdc32;}
+  .nor{background:rgba(180,180,180,.2);color:#b0b0b0;border:1px solid #b0b0b0;}
+  .csub{font-size:11px;color:var(--dim);font-family:'Share Tech Mono',monospace;margin-bottom:8px;}
+  .vfrom{font-size:10px;color:rgba(0,207,255,.5);font-family:'Share Tech Mono',monospace;margin-bottom:6px;}
+
+  /* STAT ROWS */
+  .sl{list-style:none;}
+  .sl li{display:flex;justify-content:space-between;align-items:flex-start;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);gap:10px;font-size:13.5px;}
+  .sl li:last-child{border-bottom:none;}
+  .sk{color:var(--dim);flex-shrink:0;}
+  .sv{color:var(--white);font-weight:600;text-align:right;}
+  .sv.g{color:var(--gold);}
+  .sv.b{color:var(--lb);}
+  .sv.p{color:var(--shock);}
+  .sv.gr{color:var(--green);}
+  .sv.rd{color:var(--red);}
+  .sv.or{color:var(--orange);}
+
+  /* GRIDS */
+  .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;}
+  .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;}
+  .lc{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:12px 14px;position:relative;}
+  .lc::after{content:attr(data-src);position:absolute;top:8px;right:10px;font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(0,207,255,.4);}
+  .lname{font-size:15px;font-weight:700;color:var(--white);margin-bottom:3px;}
+  .leff{font-size:12px;color:var(--lb);margin-bottom:3px;font-family:'Share Tech Mono',monospace;}
+  .lwhy{font-size:12px;color:var(--dim);font-style:italic;}
+
+  /* PRIORITY CIRCLES */
+  .pri{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:700;font-family:'Share Tech Mono',monospace;margin-right:6px;flex-shrink:0;}
+  .p1{background:var(--gold);color:#000;}
+  .p2{background:var(--lb);color:#000;}
+  .p3{background:var(--shock);color:#000;}
+  .p4{background:#555;color:#fff;}
+  .p5{background:#333;color:#aaa;}
+  .p6{background:#222;color:#666;}
+
+  /* AWAKENING */
+  .awr{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;}
+  .aw{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;font-family:'Share Tech Mono',monospace;}
+  .aw1{background:rgba(240,192,64,.2);color:var(--gold);border:1px solid var(--gold-dim);}
+  .aw2{background:rgba(0,207,255,.1);color:var(--lb);border:1px solid rgba(0,207,255,.4);}
+  .aw3{background:rgba(200,170,255,.1);color:var(--shock);border:1px solid rgba(200,170,255,.3);}
+
+  /* CONDUCTOR HIGHLIGHT */
+  .ch{background:linear-gradient(135deg,rgba(0,207,255,.06),rgba(200,170,255,.06));border:1px solid var(--lb);border-radius:4px;padding:16px;margin-bottom:14px;box-shadow:0 0 16px rgba(0,207,255,.08);}
+  .ctitl{color:var(--lb);font-size:18px;font-weight:700;margin-bottom:3px;}
+  .ctag{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);margin-bottom:10px;}
+
+  /* PHASES */
+  .phase{background:var(--bg2);border-left:3px solid var(--border);padding:13px 16px;margin-bottom:10px;border-radius:0 4px 4px 0;}
+  .ph-e{border-color:var(--green);}
+  .ph-m{border-color:var(--gold);}
+  .ph-l{border-color:var(--orange);}
+  .ph-n{border-color:var(--red);}
+  .phdr{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+  .phrng{font-family:'Share Tech Mono',monospace;font-size:11px;padding:2px 8px;border-radius:2px;}
+  .ph-e .phrng{background:rgba(85,221,136,.15);color:var(--green);}
+  .ph-m .phrng{background:rgba(240,192,64,.15);color:var(--gold);}
+  .ph-l .phrng{background:rgba(255,170,68,.15);color:var(--orange);}
+  .ph-n .phrng{background:rgba(255,85,85,.15);color:var(--red);}
+  .phtit{font-size:15px;font-weight:700;color:var(--white);}
+  .phase ul{list-style:none;}
+  .phase ul li{padding:3px 0 3px 14px;position:relative;font-size:13px;}
+  .phase ul li::before{content:'▸';position:absolute;left:0;color:var(--dim);}
+
+  /* ZODIAC */
+  .zph{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:13px;margin-bottom:8px;}
+  .zhdr{font-weight:700;color:var(--gold);margin-bottom:7px;font-size:14px;}
+
+  /* GEAR */
+  .gs{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:12px;}
+  .gsn{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:2px;margin-bottom:5px;text-transform:uppercase;}
+  .gsp{color:var(--gold);font-weight:700;font-size:14px;margin-bottom:2px;}
+  .gss{color:var(--dim);font-size:12px;}
+
+  /* ALERTS */
+  .warn{background:rgba(255,85,85,.08);border:1px solid rgba(255,85,85,.3);border-radius:4px;padding:11px 14px;font-size:13px;color:var(--red);margin-bottom:12px;}
+  .info{background:rgba(0,207,255,.06);border:1px solid rgba(0,207,255,.25);border-radius:4px;padding:11px 14px;font-size:13px;color:var(--lightning);margin-bottom:10px;}
+  .tip{background:rgba(85,221,136,.06);border:1px solid rgba(85,221,136,.25);border-radius:4px;padding:11px 14px;font-size:13px;color:var(--green);margin-bottom:10px;}
+
+  /* LOOP */
+  .loop{background:var(--bg2);border:1px solid var(--lb);border-radius:4px;padding:18px;text-align:center;box-shadow:0 0 20px rgba(0,207,255,.07);}
+  .lstep{display:inline-block;background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--white);margin:3px;}
+  .larr{color:var(--lb);font-size:16px;margin:0 3px;vertical-align:middle;}
+  .lrow{margin-bottom:7px;}
+
+  /* ROTATION */
+  .rstep{display:flex;align-items:flex-start;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+  .rstep:last-child{border-bottom:none;}
+  .rnum{width:28px;height:28px;border:1px solid var(--lb);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--lb);flex-shrink:0;}
+  .rtxt{font-size:13.5px;}
+
+  /* CHECKLIST */
+  .cl{list-style:none;}
+  .cl li{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px;}
+  .cl li:last-child{border-bottom:none;}
+  .cpill{font-family:'Share Tech Mono',monospace;font-size:10px;padding:2px 8px;border-radius:2px;flex-shrink:0;letter-spacing:1px;}
+
+
+  /* PUBLISH POLISH */
+  html{scroll-behavior:smooth;}
+  a{color:var(--lb);}
+  .wrap::after{content:'';position:fixed;top:-120px;right:-120px;width:320px;height:320px;background:radial-gradient(circle,rgba(0,207,255,.12),transparent 65%);pointer-events:none;z-index:-1;}
+  header{
+    background:linear-gradient(180deg,rgba(21,21,37,.88),rgba(9,9,15,.0));
+    border:1px solid rgba(240,192,64,.18);
+    border-radius:14px;
+    padding:38px 18px 30px;
+    box-shadow:0 18px 55px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .sub{max-width:760px;margin:0 auto;}
+  .tabs{
+    position:sticky;top:0;z-index:20;
+    background:rgba(9,9,15,.86);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(42,42,69,.7);
+    border-radius:10px;
+    padding:8px;
+    box-shadow:0 10px 30px rgba(0,0,0,.28);
+  }
+  .tb{border-radius:7px;}
+  .tb:focus-visible{outline:2px solid var(--lb);outline-offset:2px;}
+  .tc{animation:fadeIn .18s ease-out;}
+  @keyframes fadeIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+  .card,.lc,.gs,.zph,.phase,.loop{
+    box-shadow:0 10px 26px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.025);
+  }
+  .card:hover,.lc:hover,.gs:hover{
+    border-color:rgba(0,207,255,.38);
+    transform:translateY(-1px);
+    transition:all .18s ease;
+  }
+  .warn,.info,.tip{border-radius:8px;}
+  .footer{
+    margin-top:34px;
+    padding:18px 16px;
+    border-top:1px solid var(--border);
+    color:var(--dim);
+    font-family:'Share Tech Mono',monospace;
+    font-size:10px;
+    line-height:1.7;
+    text-align:center;
+  }
+  .footer strong{color:var(--gold);font-weight:600;}
+  .toplink{
+    display:inline-block;margin-top:8px;color:var(--lb);text-decoration:none;
+    border:1px solid rgba(0,207,255,.35);padding:4px 10px;border-radius:999px;
+  }
+  @media print{
+    body{background:#fff;color:#111;}
+    body::before,.tabs,.toplink{display:none!important;}
+    .tc{display:block!important;}
+    .card,.lc,.gs,.zph,.phase,.loop{box-shadow:none;break-inside:avoid;}
+  }
+
+  @media(max-width:600px){
+    .wrap{padding:12px 10px 44px;}
+    header{padding:28px 12px 22px;border-radius:10px;}
+    .gtag{font-size:9px;letter-spacing:2px;}
+    .sub{font-size:11px;letter-spacing:1px;}
+    .vbadge{font-size:8.5px;letter-spacing:1px;line-height:1.4;}
+    .lgrid,.ggrid{grid-template-columns:1fr;}
+    .tabs{gap:5px;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;}
+    .tb{font-size:10px;padding:7px 10px;white-space:nowrap;flex:0 0 auto;}
+    .sl li{flex-direction:column;gap:2px;}
+    .sv{text-align:left;}
+    .lc::after{position:static;display:block;margin-top:6px;}
+    .loop{text-align:left;padding:14px;}
+    .lstep{display:block;margin:5px 0;}
+    .larr{display:none;}
+  }
+
+  .rune-icon{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(0,207,255,.28));flex:0 0 auto;}
+  .rune-icon.sm{width:30px;height:30px;vertical-align:middle;margin-right:7px;}
+  .rune-icon.lg{width:56px;height:56px;}
+  .icon-row{display:flex;align-items:center;gap:10px;}
+  .source-strip{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px auto 0;max-width:760px;}
+  .source-strip img{width:34px;height:34px;object-fit:contain;opacity:.92;filter:drop-shadow(0 0 8px rgba(0,207,255,.2));}
+  .rune-credit{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);text-align:center;margin-top:8px;}
+
+
+
+  /* ================= NWR BRAND SYSTEM ================= */
+  :root{
+    --nwr-blue:#00cfff;
+    --nwr-blue-soft:#7fdfff;
+    --nwr-gold:#f0c040;
+    --nwr-silver:#d6deea;
+    --nwr-ink:#070a12;
+  }
+  body::after{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:url('assets/nwr-logo.png') center 56% no-repeat;
+    background-size:min(460px,70vw);
+    opacity:.025;
+    pointer-events:none;
+    z-index:0;
+  }
+  .brand-header{
+    position:relative;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    align-items:center;
+    gap:22px;
+    text-align:left;
+  }
+  .brand-header::before{
+    content:'';
+    position:absolute;
+    inset:-1px;
+    background:radial-gradient(circle at 18% 30%,rgba(0,207,255,.13),transparent 34%),linear-gradient(135deg,rgba(240,192,64,.08),transparent 44%);
+    pointer-events:none;
+  }
+  .brand-header > *{position:relative;z-index:1;}
+  .brand-logo{
+    width:126px;
+    height:auto;
+    filter:drop-shadow(0 0 16px rgba(0,207,255,.22)) drop-shadow(0 0 28px rgba(240,192,64,.10));
+  }
+  .brand-kicker{
+    font-family:'Share Tech Mono',monospace;
+    font-size:11px;
+    letter-spacing:4px;
+    color:var(--nwr-blue);
+    margin-bottom:6px;
+  }
+  .brand-subline{
+    color:#8ea4c5;
+    font-size:13px;
+    letter-spacing:1.4px;
+  }
+  .brand-pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;}
+  .brand-pill{
+    font-family:'Share Tech Mono',monospace;
+    font-size:10px;
+    letter-spacing:1.4px;
+    color:var(--nwr-silver);
+    background:rgba(0,207,255,.07);
+    border:1px solid rgba(0,207,255,.25);
+    padding:4px 9px;
+    border-radius:999px;
+  }
+  .tb.on{box-shadow:0 0 18px rgba(240,192,64,.12), inset 0 0 0 1px rgba(240,192,64,.20);}
+  .card,.lc,.gs,.zph,.phase,.loop,.ch{border-radius:10px;}
+  .card:hover,.lc:hover,.gs:hover,.zph:hover{
+    border-color:rgba(0,207,255,.48);
+    box-shadow:0 0 22px rgba(0,207,255,.12),0 16px 40px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.035);
+  }
+  .nwr-footer{
+    margin-top:48px;
+    padding:26px 18px;
+    border-top:1px solid rgba(0,207,255,.18);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+    color:#7f8ea8;
+    font-size:12px;
+    text-align:left;
+  }
+  .nwr-footer img{width:62px;opacity:.9;filter:drop-shadow(0 0 10px rgba(0,207,255,.16));}
+  .nwr-footer strong{color:var(--nwr-gold);font-size:14px;}
+  .nwr-footer small{display:block;margin-top:3px;color:#65728a;}
+  @media(max-width:700px){
+    .brand-header{grid-template-columns:1fr;text-align:center;justify-items:center;gap:12px;}
+    .brand-logo{width:96px;}
+    .brand-kicker{font-size:9px;letter-spacing:2.3px;}
+    .brand-pill-row{justify-content:center;}
+    .nwr-footer{flex-direction:column;text-align:center;}
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="brand-header">
+  <img class="brand-logo" src="assets/nwr-logo.png" alt="NWR logo">
+  <div class="brand-copy">
+    <div class="brand-kicker">NWR BUILD ARCHIVE</div>
+    <h1>⚡ <span>Lightning</span> Minion Build</h1>
+    <p class="brand-subline">Undecember · Lightning Rune Knight + Lightning Arrow Abyssling · Shock-Crit Army</p>
+    <div class="brand-pill-row" aria-label="Build identity">
+      <span class="brand-pill">F2P progression</span>
+      <span class="brand-pill">Shock uptime</span>
+      <span class="brand-pill">Minion crit engine</span>
+      <span class="brand-pill">Season reference</span>
+    </div>
+    <div class="source-strip" aria-label="Key rune icons from THEIN.RU">
+      <img src="assets/runes/summon-lightning-rune-knight.png" alt="Summon Lightning Rune Knight icon">
+      <img src="assets/runes/summon-lightning-arrow-abyssling.png" alt="Summon Lightning Arrow Abyssling icon">
+      <img src="assets/runes/conductor.png" alt="Conductor icon">
+      <img src="assets/runes/electric-shock.png" alt="Electric Shock icon">
+      <img src="assets/runes/minion-speed.png" alt="Minion Speed icon">
+      <img src="assets/runes/gather-minions.png" alt="Gather Minions icon">
+      <img src="assets/runes/unite-crowd.png" alt="Unite Crowd icon">
+      <img src="assets/runes/enrage-crowd.png" alt="Enrage Crowd icon">
+    </div>
+    <div class="rune-credit">Rune artwork/icons mirrored locally from THEIN.RU for stable static hosting.</div>
+  </div>
+</header>
+
+<div class="tabs" role="tablist" aria-label="Build sections">
+  <button type="button" class="tb on" role="tab" aria-selected="true" onclick="st('loop',this)">DAMAGE LOOP</button>
+  <button type="button" class="tb" role="tab" aria-selected="false" onclick="st('runes',this)">SKILL RUNES</button>
+  <button type="button" class="tb" role="tab" aria-selected="false" onclick="st('links',this)">LINK RUNES</button>
+  <button type="button" class="tb" role="tab" aria-selected="false" onclick="st('zodiac',this)">ZODIAC</button>
+  <button type="button" class="tb" role="tab" aria-selected="false" onclick="st('gear',this)">GEAR</button>
+  <button type="button" class="tb" role="tab" aria-selected="false" onclick="st('leveling',this)">LEVELING</button>
+  <button type="button" class="tb" role="tab" aria-selected="false" onclick="st('endgame',this)">ENDGAME SYSTEMS</button>
+  <button type="button" class="tb" role="tab" aria-selected="false" onclick="st('rotation',this)">ROTATION</button>
+</div>
+
+<!-- ======================== DAMAGE LOOP ======================== -->
+<div id="t-loop" class="tc on" role="tabpanel">
+  <div class="sec">
+    <div class="stitle">HOW THE DAMAGE LOOP WORKS</div>
+    <div class="loop">
+      <div class="lrow"><span class="lstep">Abysslings fire Lightning Arrows</span><span class="larr">→</span><span class="lstep">SHOCK applied (+30+ Shock Rate built-in)</span></div>
+      <div class="lrow"><span class="larr">↓</span></div>
+      <div class="lrow"><span class="lstep">Lightning Knight Authority: +69.2% Abyssling Crit Rate (aura)</span></div>
+      <div class="lrow"><span class="larr">↓</span></div>
+      <div class="lrow"><span class="lstep" style="border-color:var(--lb);color:var(--lb)">CONDUCTOR link: +236% Crit Rate vs Shocked enemies</span></div>
+      <div class="lrow"><span class="larr">↓</span></div>
+      <div class="lrow"><span class="lstep">Legendary Abyssling: +150% DMG vs Debuffed</span><span class="larr">+</span><span class="lstep">Knight Verity: +Minion DMG vs Shocked in Authority</span></div>
+      <div class="lrow"><span class="larr">↓</span></div>
+      <span class="lstep" style="background:rgba(0,207,255,.1);border-color:var(--lb);color:var(--lb);font-size:15px">💥 MASSIVE CRIT BURST - SELF-REPEATING EVERY HIT</span>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="stitle">BUILD RULES</div>
+    <div class="warn">⚠ CRITICAL: Lightning Rune Knight tag is SPELL - NOT Attack. Build Spell Damage, Crit, and Lightning nodes in Zodiac. Attack Speed nodes do nothing for this build.</div>
+    <div class="info">⚡ Shock uptime is everything. Without Shock active: Conductor = 0, Legendary Abyssling +150% = 0, Knight Verity bonus = 0. Electric Shock link rune + built-in +30 Shock Rate ensure permanent Shock at high rune levels.</div>
+    <div class="tip">✓ Both Lightning Rune Knight and Lightning Arrow Abyssling available from Act 3 Shop. No Synthesis required to start.</div>
+    <div class="tip">✓ Conductor Awakening Origin: changes so minions CAN inflict Shock themselves. Frees the Electric Shock link slot for another damage rune at endgame.</div>
+  </div>
+</div>
+
+<!-- ======================== SKILL RUNES ======================== -->
+<div id="t-runes" class="tc" role="tabpanel">
+  <div class="sec">
+    <div class="stitle">CORE SKILL RUNES - BOTH MANDATORY</div>
+
+    <div class="card">
+      <div class="ctitle"><img class="rune-icon lg" src="assets/runes/summon-lightning-rune-knight.png" alt="Summon Lightning Rune Knight icon"> ⚡ Summon Lightning Rune Knight <span class="grade leg">LEGENDARY</span></div>
+      <div class="csub">Tags: Strike · AoE · Lightning · Melee · SPELL · Minion · Rune Knight</div>
+      <div class="vfrom">✓ Verified: undecember.thein.ru/en/runes/SummonLightningRuneKnight</div>
+      <ul class="sl">
+        <li><span class="sk">Basic Attack DMG</span><span class="sv">139%</span></li>
+        <li><span class="sk">Earth Blow DMG</span><span class="sv">269%</span></li>
+        <li><span class="sk">Electric Release DMG</span><span class="sv b">362% ← 3rd damage source, unique to Lightning</span></li>
+        <li><span class="sk">Knight's Authority (aura)</span><span class="sv p">+69.2% Abyssling Crit Rate to all nearby Abysslings</span></li>
+        <li><span class="sk">Rune Knight HP bonus</span><span class="sv">+56.8%</span></li>
+        <li><span class="sk">Drop / Shop</span><span class="sv gr">Act 3+ - No Synthesis needed</span></li>
+        <li><span class="sk">Spell tag (important!)</span><span class="sv rd">Does NOT benefit from Attack Speed or Attack Damage nodes</span></li>
+      </ul>
+      <div class="awr">
+        <div class="aw aw1">🥇 Verity FIRST</div>
+        <div class="aw aw2">🥈 Origin SECOND</div>
+        <div class="aw aw3">🥉 Source THIRD</div>
+      </div>
+      <ul class="sl" style="margin-top:9px">
+        <li><span class="sk">Verity</span><span class="sv p">+41–51 Shock Rate, Shock Effect, adds +Minion DMG vs Shocked to Authority buff</span></li>
+        <li><span class="sk">Origin</span><span class="sv b">+30–50% Knight's Authority Effect (amplifies BOTH Crit Rate AND Shock bonuses)</span></li>
+        <li><span class="sk">Source</span><span class="sv">+Rune Knight DMG, +AoE</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="ctitle"><img class="rune-icon lg" src="assets/runes/summon-lightning-arrow-abyssling.png" alt="Summon Lightning Arrow Abyssling icon"> ⚡ Summon Lightning Arrow Abyssling <span class="grade leg">LEGENDARY</span></div>
+      <div class="csub">Tags: Lightning · Projectile · Minion · Abyssling · Max 2 summons · Expires ~74s</div>
+      <div class="vfrom">✓ Verified: undecember.thein.ru/en/runes/SummonLightningArrowAbyssling</div>
+      <ul class="sl">
+        <li><span class="sk">Basic Attack DMG (Lv 45)</span><span class="sv">230%</span></li>
+        <li><span class="sk">Built-in Minion Crit Rate</span><span class="sv p">+19</span></li>
+        <li><span class="sk">Built-in Shock Rate</span><span class="sv p">+30 Abyssling Shock Rate</span></li>
+        <li><span class="sk">Piercing shots</span><span class="sv">Hits up to 2 targets per arrow</span></li>
+        <li><span class="sk">Legendary: Abyssling HP</span><span class="sv">+80%</span></li>
+        <li><span class="sk">Legendary: Shock Rate</span><span class="sv p">+18 additional Shock Rate</span></li>
+        <li><span class="sk">Legendary: vs Debuffed</span><span class="sv g">+150% DMG against Debuffed enemies</span></li>
+        <li><span class="sk">Legendary: DMG Amplification</span><span class="sv g">30% DMG Amplification</span></li>
+      </ul>
+      <div class="awr">
+        <div class="aw aw1">🥇 Verity FIRST</div>
+        <div class="aw aw2">🥈 Origin SECOND</div>
+        <div class="aw aw3">🥉 Source THIRD</div>
+      </div>
+      <ul class="sl" style="margin-top:9px">
+        <li><span class="sk">Verity</span><span class="sv p">+30–40 Shock Rate + 40–52% Abyssling DMG vs Shocked enemies</span></li>
+        <li><span class="sk">Origin</span><span class="sv b">+40–52% Abyssling DMG + Projectile Speed (faster Shock procs)</span></li>
+        <li><span class="sk">Source</span><span class="sv">+Minion Max HP, +Cooldown Recovery Speed</span></li>
+      </ul>
+    </div>
+
+    <div class="stitle" style="margin-top:20px">SUPPORT SKILLS</div>
+    <div class="ggrid">
+      <div class="gs"><div class="gsn">SLOT 3</div><div class="gsp icon-row"><img class="rune-icon sm" src="assets/runes/gather-minions.png" alt="Gather Minions icon">Gather Minions</div><div class="gss">Pulls all minions to you + gives them a boost. Use whenever army separates.</div></div>
+      <div class="gs"><div class="gsn">SLOT 4</div><div class="gsp icon-row"><img class="rune-icon sm" src="assets/runes/unite-crowd.png" alt="Unite Crowd icon"><img class="rune-icon sm" src="assets/runes/enrage-crowd.png" alt="Enrage Crowd icon">Unite Crowd (Enrage)</div><div class="gss">Toggle-style minion stance skill: Unite = armor/resist defense, Enrage = attack speed/cast speed/crit rate offense.</div></div>
+      <div class="gs"><div class="gsn">SLOT 5</div><div class="gsp icon-row"><img class="rune-icon sm" src="assets/runes/mark-of-focus.png" alt="Mark of Focus icon">Mark of Focus</div><div class="gss">Target takes amplified damage from all minions. Always use on bosses first.</div></div>
+      <div class="gs"><div class="gsn">SLOT 6</div><div class="gsp icon-row"><img class="rune-icon sm" src="assets/runes/whirlwind.png" alt="Whirlwind icon">Whirlwind</div><div class="gss">Agro grab + HP on hit via Hunger link. You tank, minions kill. Works with Staff.</div></div>
+      <div class="gs"><div class="gsn">SLOT 7</div><div class="gsp">Blink / Dash</div><div class="gss">Any movement skill for survival escape.</div></div>
+    </div>
+    <div class="info" style="margin-top:10px">⚡ Unite Crowd (Enrage) has two modes: Unite Crowd gives minion armor + elemental resist, while Enrage Crowd gives minion attack speed, cast speed, and critical rate. Use Enrage for damage windows and Unite when minions are getting deleted.</div>
+  </div>
+</div>
+
+<!-- ======================== LINK RUNES ======================== -->
+<div id="t-links" class="tc" role="tabpanel">
+  <div class="warn">⚠ Every rune below individually fetched from undecember.thein.ru. Marked with source URL. Zero invented names.</div>
+
+  <div class="ch">
+    <div class="ctitl icon-row"><img class="rune-icon" src="assets/runes/conductor.png" alt="Conductor icon">★ CONDUCTOR - The Key Link Rune of This Build</div>
+    <div class="ctag">Blue (INT) · Drop/Shop Act 3+ · Tags: Lightning + Strike · Applies to Minions when linked to Summon Skill</div>
+    <div class="vfrom">✓ Verified: undecember.thein.ru/en/runes/Conductor</div>
+    <ul class="sl">
+      <li><span class="sk">Lv 45 - Crit Rate vs Shocked</span><span class="sv b">+236% Critical Rate against Shocked enemies</span></li>
+      <li><span class="sk">Lv 45 - Crit DMG vs Shocked</span><span class="sv">+10% Critical DMG against Shocked enemies</span></li>
+      <li><span class="sk">Rare grade adds</span><span class="sv g">+35% DMG vs Shocked, +70% Crit Rate vs Shocked</span></li>
+      <li><span class="sk">Legendary grade adds</span><span class="sv g">+35% DMG vs Shocked, +70% Crit Rate vs Shocked, 7.5% DMG Amp vs Shocked</span></li>
+      <li><span class="sk">Awakening Source</span><span class="sv">+25–40% Critical DMG against Shocked enemies</span></li>
+      <li><span class="sk">Awakening Origin</span><span class="sv p">MINIONS CAN NOW INFLICT SHOCK - removes need for Electric Shock link slot</span></li>
+      <li><span class="sk">Awakening Verity</span><span class="sv">+1.1–2% DMG Amp vs Shocked, +1% Element DMG Amp if 5+ blue links</span></li>
+      <li><span class="sk">Previous name I used</span><span class="sv rd">"Crit vs Shocked" ← WRONG. Correct name is CONDUCTOR.</span></li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">⚡ LIGHTNING ARROW ABYSSLING - 6-LINK</div>
+    <div class="lgrid">
+      <div class="lc" data-src="✓ thein.ru">
+        <div class="lname"><span class="pri p1">1</span><img class="rune-icon sm" src="assets/runes/minion-dmg.png" alt="Minion DMG icon">Minion DMG</div>
+        <div class="leff">36.2% Minion DMG Amplification (Lv 45) · Synthesis · Magic+</div>
+        <div class="lwhy">Core multiplier. Origin awakening: +8–14% Minion DMG per Minion tag link on linked skill.</div>
+      </div>
+      <div class="lc" data-src="✓ thein.ru">
+        <div class="lname"><span class="pri p2">2</span><img class="rune-icon sm" src="assets/runes/conductor.png" alt="Conductor icon">Conductor</div>
+        <div class="leff">+236% Crit Rate vs Shocked · +10% Crit DMG vs Shocked (Lv 45)</div>
+        <div class="lwhy">THE core rune. Every Shocked target your Abysslings hit crits almost guaranteed at max level.</div>
+      </div>
+      <div class="lc" data-src="✓ thein.ru">
+        <div class="lname"><span class="pri p3">3</span><img class="rune-icon sm" src="assets/runes/electric-shock.png" alt="Electric Shock icon">Electric Shock</div>
+        <div class="leff">+10 Shock Generation · +10% Shock Effect</div>
+        <div class="lwhy">Stacks with built-in +30 Shock Rate. Ensures 100% Shock uptime from the start.</div>
+      </div>
+      <div class="lc" data-src="✓ thein.ru">
+        <div class="lname"><span class="pri p4">4</span><img class="rune-icon sm" src="assets/runes/minion-speed.png" alt="Minion Speed icon">Minion Speed</div>
+        <div class="leff">+46.3% Minion Atk Speed · +46.3% Cast Speed · +25% Move Speed (Lv 45)</div>
+        <div class="lwhy">More arrows per second = more Shock procs = more Conductor crits. Drop/Shop Act 1+.</div>
+      </div>
+      <div class="lc" data-src="✓ thein.ru">
+        <div class="lname"><span class="pri p5">5</span><img class="rune-icon sm" src="assets/runes/minion-hp.png" alt="Minion HP icon">Minion HP</div>
+        <div class="leff">+34% Minion Max HP (Lv 45) · Legendary: +50% HP + 2% HP regen/sec</div>
+        <div class="lwhy">Keeps Abysslings alive in high-tier content. Drop/Shop Act 3+.</div>
+      </div>
+      <div class="lc" data-src="✓ thein.ru">
+        <div class="lname"><span class="pri p6">6</span><img class="rune-icon sm" src="assets/runes/element-dmg-amplification.png" alt="Element DMG Amplification icon">Element DMG Amplification</div>
+        <div class="leff">+5% Elemental DMG Amplification (Lv 1) · scales up with level</div>
+        <div class="lwhy">Stacks with all other multipliers. Also enables Conductor Verity +1% Element Amp with 5+ blue links.</div>
+      </div>
+    </div>
+    <div class="info" style="margin-top:10px">⚡ ENDGAME SWAP: Once Conductor is Awakened with Origin (minions inflict Shock themselves), replace Electric Shock with a second damage link (e.g. additional Minion DMG or Minion Body Shield for survivability).</div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">⚡ LIGHTNING RUNE KNIGHT - 6-LINK</div>
+    <div class="lgrid">
+      <div class="lc" data-src="✓ thein.ru">
+        <div class="lname"><span class="pri p1">1</span><img class="rune-icon sm" src="assets/runes/minion-dmg.png" alt="Minion DMG icon">Minion DMG</div>
+        <div class="leff">36.2% Minion DMG Amplification (Lv 45)</div>
+        <div class="lwhy">Core amplifier for the Knight's own three damage sources.</div>
+      </div>
+      <div class="lc" data-src="✓ thein.ru">
+        <div class="lname"><span class="pri p2">2</span><img class="rune-icon sm" src="assets/runes/conductor.png" alt="Conductor icon">Conductor</div>
+        <div class="leff">+236% Crit Rate vs Shocked · +10% Crit DMG vs Shocked (Lv 45)</div>
+        <div class="lwhy">Knight's Electric Release hits multiple targets. Conductor makes every hit crit vs Shocked.</div>
+      </div>
+      <div class="lc" data-src="✓ thein.ru">
+        <div class="lname"><span class="pri p3">3</span><img class="rune-icon sm" src="assets/runes/lightning-penetration.png" alt="Lightning Penetration icon">Lightning Penetration</div>
+        <div class="leff">+10% Lightning Penetration · +10% Lightning DMG</div>
+        <div class="lwhy">Reduces enemy Lightning resistance. Scales all three of Knight's damage sources.</div>
+      </div>
+      <div class="lc" data-src="✓ thein.ru">
+        <div class="lname"><span class="pri p4">4</span><img class="rune-icon sm" src="assets/runes/minion-hp.png" alt="Minion HP icon">Minion HP</div>
+        <div class="leff">+34% Minion Max HP (Lv 45) · Legendary: +50% + 2% regen/sec</div>
+        <div class="lwhy">Knight MUST survive. Dead Knight = no Authority aura = army loses +69% Crit Rate buff.</div>
+      </div>
+      <div class="lc" data-src="✓ thein.ru (listed as Continuous Shock)">
+        <div class="lname"><span class="pri p5">5</span><img class="rune-icon sm" src="assets/runes/continuous-shock.png" alt="Continuous Shock icon">Continuous Shock</div>
+        <div class="leff">Extends Shock duration on hit</div>
+        <div class="lwhy">Maintains Shock between hits on bosses, maximizing Conductor crit window during slow attacks.</div>
+      </div>
+      <div class="lc" data-src="✓ thein.ru">
+        <div class="lname"><span class="pri p6">6</span><img class="rune-icon sm" src="assets/runes/minion-armor.png" alt="Minion Armor icon">Minion Armor</div>
+        <div class="leff">+74% Minion Armor · +41 Minion Element Resist (Lv 45) · Drop/Shop Act 3+</div>
+        <div class="lwhy">Hard survivability. Legendary adds Chaos Resist too. Use Minion Body Shield instead if Knight still dies.</div>
+      </div>
+    </div>
+    <div class="info" style="margin-top:10px">💡 Minion Body Shield alternative for slot 6: 25% DMG Taken decrease for minions at Lv 45, Legendary also adds Boss DMG reduction. Better pure survivability if Knight keeps dying to boss mechanics.</div>
+  </div>
+
+  <div class="sec">
+    <div class="stitle">WHIRLWIND - 2-LINK (Self-Sustain)</div>
+    <div class="warn">⚠ Whirlwind requirements: Attack · Melee · Strike · Channel · Physical. Hunger requires Melee+Attack+Strike - all satisfied. Area Effect requires Area of Effect tag + Strike - Whirlwind has Strike so it works.</div>
+    <div class="lgrid">
+      <div class="lc" data-src="✓ thein.ru">
+        <div class="lname"><span class="pri p1">1</span><img class="rune-icon sm" src="assets/runes/hunger.png" alt="Hunger icon">Hunger</div>
+        <div class="leff">+26 HP on every Attack Hit · +75% Melee DMG (Lv 45)</div>
+        <div class="lwhy">HP on hit while spinning = constant self-heal while you face-tank. Available Act 2+. Cannot link to Minion skills - only to Whirlwind here.</div>
+      </div>
+      <div class="lc" data-src="✓ thein.ru">
+        <div class="lname"><span class="pri p2">2</span><img class="rune-icon sm" src="assets/runes/area-effect.png" alt="Area Effect icon">Area Effect</div>
+        <div class="leff">+68% Area of Effect · +61.9% DMG (Lv 45) · Also applies to Minions when linked to Summon Skill</div>
+        <div class="lwhy">Bigger Whirlwind radius = hits more enemies = more Hunger HP triggers = more survivability.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== ZODIAC ======================== -->
+<div id="t-zodiac" class="tc" role="tabpanel">
+  <div class="sec">
+    <div class="stitle">STAT POINT ALLOCATION (5 per level)</div>
+    <div class="card">
+      <ul class="sl">
+        <li><span class="sk">Intelligence target Lv 80 → Max</span><span class="sv g">270 → 320+</span></li>
+        <li><span class="sk">Strength target Lv 80 → Max</span><span class="sv">100 → 130</span></li>
+        <li><span class="sk">Dexterity</span><span class="sv rd">Ignore - minimum requirement only (~10)</span></li>
+        <li><span class="sk">Why more INT than Wrathful build?</span><span class="sv b">Abysslings expire ~74s and cost 95 mana each to resummon constantly. Need high Mana Regen.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="stitle">ZODIAC TRAIT ORDER</div>
+    <div class="zph">
+      <div class="zhdr">🟢 Phase 1 - Traits 1–10 (Acts 1–5)</div>
+      <ul class="sl">
+        <li><span class="sk">1st</span><span class="sv">Minion Damage %</span></li>
+        <li><span class="sk">2nd</span><span class="sv p">Minion Critical Rate ← grab early, scales Conductor loop</span></li>
+        <li><span class="sk">3rd</span><span class="sv">HP + HP Regen</span></li>
+        <li><span class="sk">4th</span><span class="sv">Mana / Mana Regen</span></li>
+      </ul>
+    </div>
+    <div class="zph">
+      <div class="zhdr">🟡 Phase 2 - Traits 11–20 (Acts 6–10)</div>
+      <ul class="sl">
+        <li><span class="sk">1st</span><span class="sv g">Minion Critical Damage % ← biggest multiplier once crit rate is established</span></li>
+        <li><span class="sk">2nd</span><span class="sv p">Shock Effect %</span></li>
+        <li><span class="sk">3rd</span><span class="sv">Minion Hit Rate (ensure Shocks land consistently)</span></li>
+        <li><span class="sk">4th</span><span class="sv">Minion Armor / Resistance nodes</span></li>
+      </ul>
+    </div>
+    <div class="zph">
+      <div class="zhdr">🔴 Phase 3 - Traits 21+ (Acts 11–Max)</div>
+      <ul class="sl">
+        <li><span class="sk">1st</span><span class="sv g">+1 Max Abyssling Summon Count (Darkness tree @22 pts) ← instant DPS near-double</span></li>
+        <li><span class="sk">2nd</span><span class="sv b">Lightning / Elemental Penetration</span></li>
+        <li><span class="sk">3rd</span><span class="sv">Rune Knight HP nodes</span></li>
+        <li><span class="sk">4th</span><span class="sv">Minion DMG Amplification</span></li>
+        <li><span class="sk">5th</span><span class="sv b">Spell Damage % (Knight is Spell-tagged - this directly scales it)</span></li>
+        <li><span class="sk">6th</span><span class="sv">All Resist / Barrier (your own survival for unkillable)</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== GEAR ======================== -->
+<div id="t-gear" class="tc" role="tabpanel">
+  <div class="sec">
+    <div class="stitle">WEAPON - TWO-HANDED STAFF (BEST IN SLOT)</div>
+    <div class="card">
+      <ul class="sl">
+        <li><span class="sk">Affix 1 (primary)</span><span class="sv g">+% Minion Damage</span></li>
+        <li><span class="sk">Affix 2</span><span class="sv p">Minion Critical Rate</span></li>
+        <li><span class="sk">Affix 3</span><span class="sv b">Lightning Damage / Minion Lightning Damage</span></li>
+        <li><span class="sk">Why Staff?</span><span class="sv">Highest % Minion Damage bonus of any weapon. Whirlwind confirmed to work with Staff (verified on thein.ru Whirlwind page).</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="stitle">ARMOR - STAT PRIORITIES PER SLOT</div>
+    <div class="ggrid">
+      <div class="gs"><div class="gsn">HELMET</div><div class="gsp">Minion Crit Rate</div><div class="gss">+ Minion Crit Damage</div></div>
+      <div class="gs"><div class="gsn">BODY ARMOR</div><div class="gsp">HP / Armor</div><div class="gss">+ All Resistance</div></div>
+      <div class="gs"><div class="gsn">GLOVES</div><div class="gsp">Minion Crit Rate</div><div class="gss">+ Minion Attack Speed</div></div>
+      <div class="gs"><div class="gsn">BELT</div><div class="gsp">HP</div><div class="gss">+ Shock Effect %</div></div>
+      <div class="gs"><div class="gsn">BOOTS</div><div class="gsp">Movement Speed</div><div class="gss">+ HP / Armor</div></div>
+      <div class="gs"><div class="gsn">RING 1</div><div class="gsp">Minion Crit Rate</div><div class="gss">+ Minion Damage</div></div>
+      <div class="gs"><div class="gsn">RING 2</div><div class="gsp">All Resistances</div><div class="gss">+ HP / Mana</div></div>
+      <div class="gs"><div class="gsn">AMULET</div><div class="gsp">Minion Crit Damage</div><div class="gss">+ Lightning Damage %</div></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="stitle">JEWELS - SOCKET PRIORITY</div>
+    <div class="ggrid">
+      <div class="gs"><div class="gsn">STAFF + HELMET</div><div class="gsp" style="color:var(--gold)">Minion Critical Rate</div><div class="gss">Highest priority - every point multiplied by Conductor's +236%</div></div>
+      <div class="gs"><div class="gsn">AMULET + GLOVES</div><div class="gsp" style="color:var(--shock)">Minion Critical Damage</div><div class="gss">Once crit rate is high, crit damage multiplies everything</div></div>
+      <div class="gs"><div class="gsn">BODY ARMOR + BELT</div><div class="gsp">HP / Barrier</div><div class="gss">Survivability for unkillable playstyle</div></div>
+      <div class="gs"><div class="gsn">BOOTS + RINGS</div><div class="gsp">All Resistance</div><div class="gss">Cap resistances for endgame content</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== LEVELING ======================== -->
+<div id="t-leveling" class="tc" role="tabpanel">
+  <div class="sec">
+    <div class="stitle">FULL LEVELING PATH</div>
+    <div class="phase ph-e">
+      <div class="phdr"><span class="phrng">Acts 1–3 · Lv 1–20</span><span class="phtit">Get Core Online</span></div>
+      <ul>
+        <li>All stat points into INT first, STR minimally</li>
+        <li>Use any generic Abyssling rune as placeholder before Act 3</li>
+        <li><strong>Act 3: Buy Lightning Arrow Abyssling + Lightning Rune Knight from the Shop immediately</strong></li>
+        <li>Zodiac: Minion Damage → Minion Critical Rate (don't skip Crit Rate)</li>
+        <li>Don't spend Essences yet - just clear fast and collect</li>
+      </ul>
+    </div>
+    <div class="phase ph-m">
+      <div class="phdr"><span class="phrng">Acts 4–7 · Lv 20–50</span><span class="phtit">Shock-Crit Loop Activates</span></div>
+      <ul>
+        <li>Upgrade Lightning Rune Knight to Magic grade</li>
+        <li>Link Conductor to Abyssling first - the loop starts working immediately</li>
+        <li>Link Electric Shock to Abyssling - ensures permanent Shock application</li>
+        <li>Upgrade Lightning Arrow Abyssling to Magic grade (+50% HP, +10 Shock Rate)</li>
+        <li>Max Conductor rune level - the +236% Crit Rate scales hard with levels</li>
+        <li>Zodiac: Push toward Minion Critical Damage nodes</li>
+        <li>Start Chaos Dungeon as soon as available</li>
+      </ul>
+    </div>
+    <div class="phase ph-l">
+      <div class="phdr"><span class="phrng">Acts 8–12 · Lv 50–75</span><span class="phtit">Build Matures</span></div>
+      <ul>
+        <li>Push Knight to Rare grade (+75% HP, +100% DMG)</li>
+        <li>Push Abyssling to Rare grade (+50% HP, +10 Shock Rate, +100% DMG vs Debuffed, 10% Amp)</li>
+        <li>Complete full 6-link setup on both core runes</li>
+        <li>Zodiac: Unlock +1 Max Abyssling Count at 22 trait points - DPS jumps dramatically</li>
+        <li>Act 10 complete: Charms unlock → equip 6 same-Blessing Charms, build toward 140%</li>
+        <li>Act 11 complete: Receive Legendary Center Charm - hold for Minion/Lightning Blessing</li>
+        <li>Chaos Dungeon Tiers 1–5 for rune Essences and gear</li>
+      </ul>
+    </div>
+    <div class="phase ph-n">
+      <div class="phdr"><span class="phrng">Post-Act 12 · Lv 75–Max</span><span class="phtit">Full Power</span></div>
+      <ul>
+        <li>Push BOTH core runes to Legendary - this alone doubles effective damage</li>
+        <li>Character Lv 78: Rune Awakening unlocks → Verity on Knight first → Verity on Abyssling</li>
+        <li>Awaken Conductor with Source (+25–40% Crit DMG vs Shocked)</li>
+        <li>Character Lv 80+: Rune Master Levels → Skill Slot Expansion first, then Rune Cast speed</li>
+        <li>Complete all Ghieva quests → Arena unlocks → farm Soul Stones (Minion Damage prefix)</li>
+        <li>Eunos Mine → farm and sculpt Minion Crit Rate Jewels to replace basic ones</li>
+        <li>Charm Star Fuser: push Blessing to 140% → free 30% DMG Amplification</li>
+        <li>Wheel of Fate: chase Transcendent Link Runes for Conductor and Minion DMG</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== ENDGAME SYSTEMS ======================== -->
+<div id="t-endgame" class="tc" role="tabpanel">
+  <div class="sec">
+    <div class="stitle">UNLOCK ORDER</div>
+    <ul class="cl">
+      <li><span class="cpill" style="background:rgba(85,221,136,.15);color:var(--green)">ACT 6</span><span>Jewels unlock (Parida Sub-Quest) - start socketing Minion Crit Rate gems immediately</span></li>
+      <li><span class="cpill" style="background:rgba(240,192,64,.15);color:var(--gold)">ACT 10</span><span>Charms unlock - equip 6 same-Blessing Charms, begin pushing toward 140%</span></li>
+      <li><span class="cpill" style="background:rgba(240,192,64,.15);color:var(--gold)">ACT 11</span><span>Receive Legendary Center Charm - hold for Minion Damage or Lightning Blessing</span></li>
+      <li><span class="cpill" style="background:rgba(240,192,64,.15);color:var(--gold)">ACT 12</span><span>Push both core runes to Rare. Begin full 6-link Essence investment.</span></li>
+      <li><span class="cpill" style="background:rgba(0,207,255,.15);color:var(--lb)">LV 78</span><span>Rune Awakening: Verity on Knight → Verity on Abyssling → Source on Conductor</span></li>
+      <li><span class="cpill" style="background:rgba(0,207,255,.15);color:var(--lb)">LV 80+</span><span>Push both to Legendary. Rune Master Levels unlock. Arena for Soul Stones.</span></li>
+      <li><span class="cpill" style="background:rgba(255,85,85,.15);color:var(--red)">ENDGAME</span><span>Eunos Mine Jewels → sculpt. Charms to 140%. Chase Transcendent Link Runes.</span></li>
+    </ul>
+  </div>
+  <div class="sec">
+    <div class="stitle">CHARMS - TARGET BLESSING FOR LIGHTNING MINION</div>
+    <div class="info">140% Blessing completion = free 30% DMG Amplification. Fuse 6 same-Blessing Charms in Star Fuser → Chaos Star to combine values. Only identify Rare+ Charms that match your chosen Blessing.</div>
+    <ul class="sl">
+      <li><span class="sk">1st choice</span><span class="sv g">Minion Damage Blessing (if drops)</span></li>
+      <li><span class="sk">2nd choice</span><span class="sv b">Lightning / Elemental Damage Blessing</span></li>
+      <li><span class="sk">3rd choice</span><span class="sv">Projectile Damage Blessing (Abysslings fire projectiles)</span></li>
+      <li><span class="sk">Do NOT</span><span class="sv rd">ID scrolls on Lv 1–3 Charms. Not worth it.</span></li>
+    </ul>
+  </div>
+  <div class="sec">
+    <div class="stitle">SOUL STONE - TARGET STATS</div>
+    <ul class="sl">
+      <li><span class="sk">Prefix (primary)</span><span class="sv g">Minion Damage %</span></li>
+      <li><span class="sk">Suffix (reroll with Essence)</span><span class="sv p">Shock Effect % or Elemental DMG Amplification</span></li>
+      <li><span class="sk">Ultimate chase</span><span class="sv b">Guardian Soul Stone - Starlight Blessing: 10% DMG Amp for 5s on proc</span></li>
+      <li><span class="sk">Level source</span><span class="sv">Arena farming → Soul Stone Essences from Arena bosses</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======================== ROTATION ======================== -->
+<div id="t-rotation" class="tc" role="tabpanel">
+  <div class="sec">
+    <div class="stitle">BOSS ROTATION</div>
+    <div class="card">
+      <div class="rstep"><div class="rnum">1</div><div class="rtxt"><strong>Verify Lightning Knight is active</strong> - re-summon if needed (40s cooldown). No Knight = no +69% Crit Rate Authority aura = Conductor barely matters.</div></div>
+      <div class="rstep"><div class="rnum">2</div><div class="rtxt"><strong>Ensure 2× Abysslings are summoned</strong> - they expire every ~74s. 3s cooldown between casts. Always keep both active.</div></div>
+      <div class="rstep"><div class="rnum">3</div><div class="rtxt"><strong>Mark of Focus</strong> on the boss - amplifies all minion damage against this specific target.</div></div>
+      <div class="rstep"><div class="rnum">4</div><div class="rtxt"><strong>Gather Minions</strong> - positions entire army directly on the boss instantly.</div></div>
+      <div class="rstep"><div class="rnum">5</div><div class="rtxt"><strong><img class="rune-icon sm" src="assets/runes/unite-crowd.png" alt="Unite Crowd icon"><img class="rune-icon sm" src="assets/runes/enrage-crowd.png" alt="Enrage Crowd icon"> Unite Crowd (Enrage)</strong> - switch minions into the right stance. Enrage for burst damage; Unite if they need defense.</div></div>
+      <div class="rstep"><div class="rnum">6</div><div class="rtxt"><strong>Whirlwind into the boss</strong> - grab agro, Hunger heals you on every hit. You tank, minions chain Shock → Crit → Shock → Crit.</div></div>
+      <div class="rstep"><div class="rnum">7</div><div class="rtxt"><strong>Re-summon Abysslings</strong> the moment they expire mid-fight. This is the only active management the build needs.</div></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="stitle">TIPS</div>
+    <div class="tip">✓ Mana management: Abysslings expire and cost mana every 74s. Keep Mana Regen high in Zodiac and gear or you'll run dry in long boss fights.</div>
+    <div class="warn">⚠ Never use Conductor at Normal grade in endgame. Push to Rare for +70% Crit Rate vs Shocked and 7.5% DMG Amp - massive jump over Normal stats.</div>
+    <div class="info">⚡ Endgame swap: Once Conductor is Awakened with Origin (minions inflict Shock themselves), you no longer need Electric Shock in slot 3 on Abyssling. Replace it with Minion Body Shield (25% DMG Taken decrease) for better survivability, or a second damage link.</div>
+    <div class="tip">✓ Minion Speed (Act 1 drop) is available from the very beginning. Get it early and level it alongside your core runes.</div>
+  </div>
+</div>
+
+
+<footer class="footer">
+  <strong>Fan-made build reference.</strong> Verify final rune values in-game after each patch. This page contains no login, tracking, payment code, or API keys.
+  <br><a class="toplink" href="#loop">Back to damage loop</a>
+</footer>
+
+
+<footer style="border-top:1px solid var(--border);margin-top:30px;padding-top:14px;text-align:center;color:var(--dim);font-size:12px;">
+  Static fan-made build reference. Rune data and icons sourced from THEIN.RU pages cited in the guide. No game assets are sold or redistributed separately.
+</footer>
+
+
+<footer class="nwr-footer">
+  <img src="assets/nwr-logo.png" alt="NWR logo">
+  <div>
+    <strong>NWR Build Archive</strong><br>
+    Veteran-focused Undecember progression builds. Built as a static reference page for safe free hosting.
+    <small>Fan-made guide. Not affiliated with LINE Games, FLOOR, or THEIN.RU.</small>
+  </div>
+</footer>
+
+</div><!-- wrap -->
+<script>
+function st(id,btn){
+  document.querySelectorAll('.tc').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b=>{
+    b.classList.remove('on');
+    b.setAttribute('aria-selected','false');
+  });
+  const panel=document.getElementById('t-'+id);
+  if(panel){ panel.classList.add('on'); }
+  if(btn){
+    btn.classList.add('on');
+    btn.setAttribute('aria-selected','true');
+  }
+  if(history.replaceState){ history.replaceState(null,'','#'+id); }
+}
+window.addEventListener('DOMContentLoaded',()=>{
+  const wanted=(location.hash||'').replace('#','');
+  if(!wanted) return;
+  const button=[...document.querySelectorAll('.tb')].find(b=>b.getAttribute('onclick')?.includes("'"+wanted+"'"));
+  if(button) st(wanted,button);
+});
+</script>
+</body>
+</html>
